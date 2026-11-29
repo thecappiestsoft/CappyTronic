@@ -1,5 +1,5 @@
 // CappyTronic – proces główny (Electron). Działa offline; sieć tylko dla MQTT/HTTP płytek (domyślnie sieć lokalna).
-const { app, BrowserWindow, Menu, ipcMain, dialog } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, dialog, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -69,7 +69,11 @@ function create() {
   Menu.setApplicationMenu(null);
   // strona aplikacji nie łączy się z siecią (MQTT/HTTP płytek idzie przez proces główny z kontrolą adresów)
   w.webContents.session.webRequest.onBeforeRequest((d, cb) => cb({ cancel: /^(https?|wss?|ftp):/i.test(d.url) }));
-  w.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  // Jedyny dozwolony link zewnętrzny: strona autora ze stopki – otwierany w przeglądarce systemowej.
+  w.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https:\/\/(www\.)?cappysoft\.pl(\/|$)/.test(url)) shell.openExternal(url);
+    return { action: 'deny' };
+  });
   serialSetup(w);
   w.webContents.on('will-navigate', e => e.preventDefault());
   w.loadFile(path.join(__dirname, 'index.html'));
