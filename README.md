@@ -1,5 +1,7 @@
 # CappyTronic
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyTronic na CappySoft.pl](https://cappysoft.pl/2026/11/29/cappytronic/)
+
 Edukacyjny symulator obwodów elektronicznych (w stylu TinkerCad) dla szkół: elementy elektroniczne, symulacja analogowa
 i cyfrowa, mikrokontrolery programowane w Arduino C++, MicroPythonie i asemblerze, sieć (MQTT, HTTP, Ethernet),
 eksport do JSON i KiCad oraz wgrywanie programów do prawdziwych płytek przez USB. Interfejs po polsku i angielsku,
