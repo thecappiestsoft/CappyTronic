@@ -17,11 +17,12 @@ Błędy WCAG w axe przed i po poprawkach: 132 → 0. Liczone łącznie na 40 ekr
 - [x] Page Down i Page Up chodzą po częściach, strzałki je przesuwają, a czytnik słyszy nazwę i położenie
 - [x] Ikony w pasku mają nazwy także na telefonie
 - [x] Zielone i czerwone przyciski mają czytelny kontrast
+- [x] Klawiatura na dalszych ekranach: skrypt przeszedł klawiszem Tab 10 ekranów. Nigdzie się nie zaciął, a każdy element ma nazwę (2.1.1, 2.1.2, 4.1.2)
+- [x] Okna: Esc zamyka sprawdzone okno (2.1.2)
 
 ## Do zrobienia
 
 - [ ] Test z NVDA i ręczny test klawiaturą.
-- [ ] Klawiatura na dalszych ekranach: skrypt sprawdził tylko ekran startowy i jedno okno.
 
 ## Znane ograniczenia
 
