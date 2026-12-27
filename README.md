@@ -247,3 +247,6 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 
 Komponenty zewnętrzne i ich licencje – zob. `THIRD\_PARTY.md`. Paczka dla Windows zawiera rdzeń Arduino (LGPL 2.1) w postaci prekompilowanej; zgodnie z LGPL jego źródła są dostępne pod adresami z `THIRD\_PARTY.md`, a `npm run toolchain` pozwala zbudować archiwa ponownie.
 
+## Dostępność
+
+Stan dostępności (WCAG 2.2 AA) opisuje [DOSTEPNOSC.md](DOSTEPNOSC.md).

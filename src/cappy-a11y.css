@@ -1,0 +1,15 @@
+/* cappy-a11y v1 – wspólna warstwa */
+.a11y-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h1:focus, h2:focus { outline: none; }
+.a11y-skok { position: fixed; left: 8px; top: 8px; z-index: 99; padding: 10px 16px; border-radius: 8px; background: #fff; color: #111; font-weight: 700; } .a11y-skok:not(:focus) { transform: translateY(-300%); }
+#a11y-polite { position: fixed; left: 0; top: 0; }
+main:focus, [role=main]:focus { outline: none; }
+th { position: relative; }
+/* kontrast (1.4.3), nazwy ikon, cele 24 px */
+:root { --ok: #1f7a43; } [data-i18n=matBtn] { color: #05261a; } .sim.on { background: #b8322b; } .pal-item .lv.full { color: #1e6e3f; border-color: #1e6e3f; } [data-theme=dark] .pal-item .lv.full { color: #7be0a4; border-color: #7be0a4; } #stage:focus-visible { outline: 3px solid #1d4ed8; outline-offset: -3px; }
+/* lista elementów */
+.a11y-lb { font: inherit; font-size: 12px; min-height: 24px; padding: 1px 8px; margin-right: 8px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
+.a11y-lista { width: min(640px, calc(100vw - 24px)); max-height: 86vh; overflow: auto; padding: 16px 18px; border: 1px solid #64748b; border-radius: 12px; background: #fff; color: #16202c; font: 15px/1.5 system-ui, sans-serif; } .a11y-lista::backdrop { background: rgba(0, 0, 0, .5); }
+.a11y-lista h2 { margin: 0 0 6px; font-size: 20px; } .a11y-lista h3 { margin: 12px 0 4px; font-size: 16px; } .a11y-lista p { margin: 6px 0; } .a11y-lista ul { margin: 0; padding: 0; list-style: none; } .a11y-lista li { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 5px 0; border-bottom: 1px solid #d5dce3; } .a11y-lista li > span { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; } .a11y-lista form, .a11y-lista fieldset { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .a11y-lista form { margin: 8px 0; } .a11y-lista fieldset { border: 1px solid #b6c1cc; border-radius: 8px; padding: 6px 10px; min-width: 0; } .a11y-lista label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+.a11y-lista button, .a11y-lista select { font: inherit; min-height: 30px; max-width: 100%; padding: 3px 10px; border: 1px solid #5b6b7b; border-radius: 7px; background: #f1f5f8; color: #16202c; } .a11y-lista :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 1px; }
+@media print { .a11y-lb { display: none; } }
