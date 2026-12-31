@@ -158,6 +158,16 @@ arm-none-eabi-gcc) i źródła bibliotek Arduino z GitHuba. Łącznie około 1 G
 * **macOS:** Xcode Command Line Tools (`xcode-select --install`). avr-gcc dla macOS pochodzi z Arduino (7.3.0),
 na Apple Silicon działa przez Rosettę. Można też wskazać własny: `AVR\_GCC\_DIR=/ścieżka/do/avr-gcc`.
 
+## Budowanie automatyczne (GitHub Actions)
+
+Wersje na Windows, macOS i Linux buduje GitHub ([`.github/workflows/build.yml`](.github/workflows/build.yml)), nie trzeba robić tego ręcznie.
+
+1. Podnieś wersję w `package.json` i w `scripts/config.mjs` i scal zmianę do `main`.
+2. Dodaj tag z tym samym numerem, np. `git tag vX.Y.Z` i `git push origin vX.Y.Z`.
+3. Gotowe paczki pojawią się w szkicu wydania w zakładce *Releases*. Sprawdź je i kliknij *Publish release*.
+
+Budowanie bez wydania: zakładka *Actions* → *Budowanie aplikacji* → *Run workflow*. Skrypty opisane poniżej nadal działają lokalnie.
+
 ## Budowanie – gotowe skrypty
 
 |System|Polecenie|Wynik w `dist/`|
