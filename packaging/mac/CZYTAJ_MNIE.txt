@@ -1,4 +1,4 @@
-CappyTronic 2.6.0 dla macOS
+CappyTronic {WERSJA} dla macOS
 ===========================
 
 Uruchomienie: przeciągnij CappyTronic.app do folderu Programy. Aplikacja nie jest podpisana certyfikatem Apple, więc
