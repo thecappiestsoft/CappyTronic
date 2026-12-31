@@ -1,0 +1,67 @@
+# Automatyczne budowanie wersji na Windows, macOS i Linux.
+#  - tag vX.Y.Z (zgodny z "version" w package.json) -> paczki trafiają do wydania na GitHubie,
+#  - przycisk "Run workflow" w zakładce Actions      -> paczki do pobrania jako artefakty,
+#  - pull request zmieniający ten plik              -> sprawdzenie, czy budowanie działa.
+name: Budowanie aplikacji
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+  pull_request:
+    paths: ['.github/workflows/build.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: windows, target: win }
+          - { os: macos-latest, name: macos-arm64, target: mac }
+          - { os: macos-15-intel, name: macos-x64, target: mac }
+          - { os: ubuntu-latest, name: linux, target: linux }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - name: Zgodność tagu z wersją w package.json
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/build-all.mjs --target=${{ matrix.target }}
+      - if: matrix.name == 'linux'
+        run: npm test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: paczki-${{ matrix.name }}
+          if-no-files-found: error
+          path: |
+            dist/CappyTronic-*.zip
+            dist/CappyTronic-*.tar.gz
+      - name: Wersja przeglądarkowa (jeden plik HTML)
+        if: matrix.name == 'linux'
+        uses: actions/upload-artifact@v7
+        with: { name: paczki-html, path: dist/CappyTronic.html, if-no-files-found: error }
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { path: paczki, merge-multiple: true }
+      - name: Dodanie paczek do wydania (nowe wydanie powstaje jako szkic)
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --draft --generate-notes --title "CappyTronic $GITHUB_REF_NAME"
+          find paczki -type f -print0 | xargs -0 gh release upload "$GITHUB_REF_NAME" --clobber
