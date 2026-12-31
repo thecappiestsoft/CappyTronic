@@ -7,7 +7,7 @@ for (const f of order) {
   process.stdout.write(`\n=== ${f}\n`);
   const r = spawnSync(process.execPath, [path.join(__dirname, f)], { encoding: 'utf8', timeout: 20 * 60 * 1000, cwd: __dirname });
   const out = (r.stdout || '') + (r.stderr || ''); const lines = out.split('\n');
-  const fails = lines.filter(l => /^(✗|\?)\s/.test(l) || /^EXC|Error:/.test(l));
+  const fails = lines.filter(l => /^(✗|\?)\s/.test(l) || (/^EXC|Error:/.test(l) && !/^Error: Not implemented:/.test(l))); // „Not implemented” to ograniczenie jsdom (brak canvas), nie błąd testu
   console.log(lines.filter(l => /^(✓|✗|\?)\s|błędy|errors|bad/.test(l)).slice(-40).join('\n'));
   if (r.status !== 0 || fails.length) bad++;
 }
