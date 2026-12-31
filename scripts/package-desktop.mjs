@@ -103,6 +103,7 @@ export async function packageDesktop(platform, arch) {
   fs.renameSync(appPath, final);
   const extra = path.join(P.packaging, win ? 'windows' : mac ? 'mac' : 'linux');
   for (const f of fs.readdirSync(extra)) fs.copyFileSync(path.join(extra, f), path.join(final, f));
+  const info = path.join(final, 'CZYTAJ_MNIE.txt'); fs.writeFileSync(info, fs.readFileSync(info, 'utf8').replaceAll('{WERSJA}', APP.version));
   if (!win && !mac) { fs.copyFileSync(path.join(P.src, 'assets', 'icon-app.png'), path.join(final, 'cappytronic.png')); for (const f of ['CappyTronic.sh', 'install.sh', 'uninstall.sh']) fs.chmodSync(path.join(final, f), 0o755); }
   if (mac && process.platform === 'darwin') { const r = await run('codesign', ['--force', '--deep', '--sign', '-', path.join(final, APP.name + '.app')]); if (r.code) log('uwaga: podpis ad-hoc nie powiódł się:', r.out.slice(0, 300)); }
   mkdir(P.dist);

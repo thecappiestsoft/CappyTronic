@@ -162,9 +162,8 @@ na Apple Silicon działa przez Rosettę. Można też wskazać własny: `AVR\_GCC
 
 Wersje na Windows, macOS i Linux buduje GitHub ([`.github/workflows/build.yml`](.github/workflows/build.yml)), nie trzeba robić tego ręcznie.
 
-1. Podnieś wersję w `package.json` i w `scripts/config.mjs` i scal zmianę do `main`.
-2. Dodaj tag z tym samym numerem, np. `git tag vX.Y.Z` i `git push origin vX.Y.Z`.
-3. Gotowe paczki pojawią się w szkicu wydania w zakładce *Releases*. Sprawdź je i kliknij *Publish release*.
+1. Podnieś numer `version` w `package.json` i zapisz zmianę w `main`.
+2. GitHub sam zbuduje paczki, doda tag i opublikuje wydanie w zakładce *Releases*. Bez kompletu paczek nic się nie opublikuje.
 
 Budowanie bez wydania: zakładka *Actions* → *Budowanie aplikacji* → *Run workflow*. Skrypty opisane poniżej nadal działają lokalnie.
 
